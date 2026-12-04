@@ -3,6 +3,8 @@ import { PIECES } from './pieces/index.js'
 import Stage from './components/Stage.jsx'
 import Controls from './components/Controls.jsx'
 import Catalogue from './components/Catalogue.jsx'
+import LifeExamples from './components/LifeExamples.jsx'
+import { LIFE_EXAMPLES } from './lifeExamples.js'
 import { onThemeChange } from './lib/palette.js'
 
 const defaults = (piece) => Object.fromEntries(piece.params.map((p) => [p.key, p.default]))
@@ -96,6 +98,8 @@ export default function App() {
           <Controls piece={piece} values={params} onChange={setParam} onAction={(id) => actionRef.current?.(id)} />
           <button type="button" className="link" onClick={resetParams}>Reset to defaults</button>
         </aside>
+
+        <LifeExamples key={piece.id} examples={LIFE_EXAMPLES[piece.id]} />
       </main>
 
       <footer className="foot">

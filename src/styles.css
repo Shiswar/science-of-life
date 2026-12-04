@@ -53,7 +53,10 @@ button, input, select { font: inherit; color: inherit; }
 .strip-nav button:hover { border-color: var(--ink); }
 
 /* main view: stage + notes */
-.view { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.view { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'stage panel' 'life panel'; gap: 24px; align-items: start; }
+.view > .stage { grid-area: stage; }
+.view > .panel { grid-area: panel; }
+.view > .life { grid-area: life; }
 .stage { position: relative; height: min(72svh, 720px); min-height: 380px; border-radius: 16px; overflow: hidden; background: var(--stage); }
 .stage:fullscreen { border-radius: 0; height: 100%; }
 .stage-canvas { position: absolute; inset: 0; }
@@ -90,12 +93,26 @@ button, input, select { font: inherit; color: inherit; }
 .actions button:hover { background: var(--ink); color: var(--bg); }
 .link { margin-top: 16px; border: 0; background: none; padding: 6px 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 14px; }
 
+/* life examples: real-world photos of the pattern, below the canvas */
+.life { padding-top: 4px; }
+.life h2 { font: 700 clamp(22px, 2.4vw, 28px)/1.1 Syne, Inter, sans-serif; letter-spacing: -0.02em; margin: 0 0 14px; }
+.life-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.life-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.life-img { display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.life-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+.life-img:hover img { transform: scale(1.03); }
+.life-card figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.life-card strong { font-weight: 600; }
+.life-where { color: var(--ink); }
+.life-credit { font-size: 12.5px; color: var(--muted); }
+.life-credit a { color: inherit; }
+
 .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 .foot p { margin: 0; }
 code { font-size: 0.92em; }
 
 @media (max-width: 960px) {
-  .view { grid-template-columns: minmax(0, 1fr); }
+  .view { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'stage' 'panel' 'life'; }
   .stage { height: min(64svh, 560px); min-height: 300px; }
   .panel { max-width: 680px; }
 }
@@ -106,5 +123,5 @@ code { font-size: 0.92em; }
   .brand p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .thumb, .switch, .switch::after { transition: none; }
+  .thumb, .switch, .switch::after, .life-img img { transition: none; }
 }
