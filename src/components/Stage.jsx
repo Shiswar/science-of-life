@@ -10,12 +10,14 @@ import { readPalette, onThemeChange } from '../lib/palette.js'
  * A piece is a plain object: { create({ ctx, w, h, params, palette }) -> instance }
  * and the instance has draw(frame), plus optional resize, pointer and action.
  */
-export default function Stage({ piece, params, playing, actionRef, restartKey }) {
+export default function Stage({ piece, params, playing, actionRef, restartKey, labels, lang }) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
   const live = useRef({})
   live.current.params = params
   live.current.playing = playing
+  live.current.labels = labels ?? piece.labels ?? {} // canvas words, in the current language
+  live.current.lang = lang
   live.current.dirty = true // any prop change asks for a redraw
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function Stage({ piece, params, playing, actionRef, restartKey })
       if (L.playing) t += dt
       L.dirty = false
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      inst.draw({ ctx, t, dt: L.playing ? dt : 0, w, h, params: L.params, palette })
+      inst.draw({ ctx, t, dt: L.playing ? dt : 0, w, h, params: L.params, palette, labels: L.labels, lang: L.lang })
     }
 
     const ro = new ResizeObserver(resize)
@@ -95,7 +97,7 @@ export default function Stage({ piece, params, playing, actionRef, restartKey })
 }
 
 /** Renders a still of a piece into a small offscreen canvas, for the catalogue cards. */
-export function renderThumb(piece, width = 320, height = 200) {
+export function renderThumb(piece, width = 320, height = 200, lang) {
   const c = document.createElement('canvas')
   c.width = width; c.height = height
   const ctx = c.getContext('2d')
@@ -106,7 +108,7 @@ export function renderThumb(piece, width = 320, height = 200) {
   for (let i = 1; i <= until * fps; i++) {
     const t = i / fps
     // only the last frame needs drawing for most pieces, but simulations need every step
-    if (piece.simulate || i === until * fps) inst.draw({ ctx, t, dt: 1 / fps, w: width, h: height, params, palette })
+    if (piece.simulate || i === until * fps) inst.draw({ ctx, t, dt: 1 / fps, w: width, h: height, params, palette, labels: piece.labels ?? {}, lang })
   }
   return c.toDataURL('image/png')
 }

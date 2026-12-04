@@ -39,6 +39,8 @@ export default {
     'Turn the circles off to see only the 78 lines.',
   ],
   thumbAt: 7,
+  // words drawn on the canvas; translated in src/i18n/<lang>.js under pieces[id].labels
+  labels: Object.fromEntries(ORDER.map((k) => [k, SOLIDS[k].name])),
   params: [
     { key: 'reveal', label: 'Highlight', type: 'select', options: [['cycle', 'Cycle'], ['none', 'None'], ...ORDER.map((k) => [k, SOLIDS[k].name])], default: 'cycle' },
     { key: 'circles', label: 'Circles', type: 'toggle', default: true },
@@ -49,7 +51,7 @@ export default {
     let start = 0, last = 0, angle = 0
     return {
       action(id) { if (id === 'replay') start = last },
-      draw({ ctx, t, dt, w, h, params, palette }) {
+      draw({ ctx, t, dt, w, h, params, palette, labels }) {
         last = t
         angle += dt * params.spin * 0.3
         const tt = t - start
@@ -110,7 +112,7 @@ export default {
         ctx.fillStyle = palette.line
         PTS.forEach((p) => { ctx.beginPath(); ctx.arc(p.x * d, p.y * d, 3, 0, Math.PI * 2); ctx.fill() })
         ctx.restore()
-        if (key !== 'none' && fade > 0) caption(ctx, SOLIDS[key].name, h, palette, fade)
+        if (key !== 'none' && fade > 0) caption(ctx, labels[key] ?? SOLIDS[key].name, h, palette, fade)
       },
     }
   },

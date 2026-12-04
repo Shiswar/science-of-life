@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PIECES } from './pieces/index.js'
 import Stage from './components/Stage.jsx'
 import Controls from './components/Controls.jsx'
 import Catalogue from './components/Catalogue.jsx'
 import LifeExamples from './components/LifeExamples.jsx'
 import { LIFE_EXAMPLES } from './lifeExamples.js'
+import LanguageSwitch from './components/LanguageSwitch.jsx'
+import { useI18n, localizePiece, localizeExample } from './i18n/index.jsx'
 import { onThemeChange } from './lib/palette.js'
 
 const defaults = (piece) => Object.fromEntries(piece.params.map((p) => [p.key, p.default]))
@@ -23,7 +25,11 @@ export default function App() {
   const actionRef = useRef(null)
   const stageRef = useRef(null)
 
-  const piece = PIECES.find((p) => p.id === currentId)
+  const { lang, locale, t } = useI18n()
+  const pieces = useMemo(() => PIECES.map((p) => localizePiece(p, locale)), [locale])
+  const source = PIECES.find((p) => p.id === currentId) // the canvas keeps running when the language changes
+  const piece = pieces.find((p) => p.id === currentId)
+  const examples = useMemo(() => LIFE_EXAMPLES[currentId]?.map((ex) => localizeExample(ex, locale)), [currentId, locale])
   const params = allParams[currentId]
 
   // the URL hash names the piece, so every piece has its own shareable link
@@ -54,7 +60,7 @@ export default function App() {
 
   const setParam = (key, value) =>
     setAllParams((all) => ({ ...all, [currentId]: { ...all[currentId], [key]: value } }))
-  const resetParams = () => { setAllParams((all) => ({ ...all, [currentId]: defaults(piece) })); setRestartKey((k) => k + 1) }
+  const resetParams = () => { setAllParams((all) => ({ ...all, [currentId]: defaults(source) })); setRestartKey((k) => k + 1) }
 
   const fullscreen = async () => {
     try {
@@ -69,20 +75,21 @@ export default function App() {
         <div className="brand">
           <h1>Science of Life</h1>
           <h1 className="ml-2" style={{"margin-left": "100px"}}>Ciao Shey</h1>
-          {/* <p>Moving studies in proportion, recursion and emergence. Pick a piece, then play with it.</p>*/}
+          {/* <p>{t('tagline')}</p>*/}
         </div>
+        <LanguageSwitch />
       </header>
 
-      <Catalogue pieces={PIECES} current={currentId} onPick={pick} themeKey={themeKey} />
+      <Catalogue pieces={pieces} current={currentId} onPick={pick} themeKey={themeKey} />
 
       <main className="view">
-        <section className="stage" ref={stageRef} aria-label={`${piece.title}, animated`}>
-          <Stage key={piece.id} piece={piece} params={params} playing={playing} actionRef={actionRef} restartKey={restartKey} />
+        <section className="stage" ref={stageRef} aria-label={t('animated', { title: piece.title })}>
+          <Stage key={piece.id} piece={source} labels={piece.labels} lang={lang} params={params} playing={playing} actionRef={actionRef} restartKey={restartKey} />
           <div className="stage-bar">
-            <button type="button" className="round" onClick={() => setPlaying((v) => !v)} aria-label={playing ? 'Pause' : 'Play'}>
+            <button type="button" className="round" onClick={() => setPlaying((v) => !v)} aria-label={playing ? t('pause') : t('play')}>
               {playing ? <PauseIcon /> : <PlayIcon />}
             </button>
-            <button type="button" className="round" onClick={fullscreen} aria-label="Full screen"><FullIcon /></button>
+            <button type="button" className="round" onClick={fullscreen} aria-label={t('fullScreen')}><FullIcon /></button>
           </div>
         </section>
 
@@ -92,19 +99,19 @@ export default function App() {
           <p className="blurb">{piece.blurb}</p>
           {piece.tryThis?.length > 0 && (
             <div className="try">
-              <h3>Try this</h3>
+              <h3>{t('tryThis')}</h3>
               <ul>{piece.tryThis.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
           )}
           <Controls piece={piece} values={params} onChange={setParam} onAction={(id) => actionRef.current?.(id)} />
-          <button type="button" className="link" onClick={resetParams}>Reset to defaults</button>
+          <button type="button" className="link" onClick={resetParams}>{t('reset')}</button>
         </aside>
 
-        <LifeExamples key={piece.id} examples={LIFE_EXAMPLES[piece.id]} />
+        <LifeExamples key={piece.id} examples={examples} />
       </main>
 
       <footer className="foot">
-        <p>Built with React and plain Canvas 2D. Every piece is one small file in <code>src/pieces</code>.</p>
+        <p>{t('footer', { path: 'src/pieces' })}</p>
       </footer>
     </div>
   )

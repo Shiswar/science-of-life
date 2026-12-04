@@ -1,5 +1,6 @@
 import { mix } from '../lib/palette.js'
 import { caption } from '../lib/caption.js'
+import { format } from '../lib/format.js'
 
 // Gosper glider gun: the first pattern found that grows forever (1970).
 const GUN = [[24,0],[22,1],[24,1],[12,2],[13,2],[20,2],[21,2],[34,2],[35,2],[11,3],[15,3],[20,3],[21,3],[34,3],[35,3],[0,4],[1,4],[10,4],[16,4],[20,4],[21,4],[0,5],[1,5],[10,5],[14,5],[16,5],[17,5],[22,5],[24,5],[10,6],[16,6],[24,6],[11,7],[15,7],[12,8],[13,8]]
@@ -18,6 +19,8 @@ export default {
     'Acorn starts as 7 cells and keeps changing for over 5,000 generations.',
   ],
   touch: true,
+  // words drawn on the canvas; translated in src/i18n/<lang>.js under pieces[id].labels
+  labels: { generation: 'Generation {n}' },
   simulate: true,
   thumbAt: 4,
   params: [
@@ -92,7 +95,7 @@ export default {
         if (e.type === 'pointerup' || e.type === 'pointerleave') painting = false
         if (painting) set(Math.floor(e.x / cell), Math.floor(e.y / cell))
       },
-      draw({ ctx, dt, w, h, params, palette }) {
+      draw({ ctx, dt, w, h, params, palette, labels, lang }) {
         if (params.cell !== cell) { build(w, h); random() }
         acc += dt * params.speed
         let steps = 0
@@ -121,7 +124,7 @@ export default {
         ctx.fillRect(0, 0, w, h)
         ctx.imageSmoothingEnabled = false
         ctx.drawImage(off, 0, 0, cols * cell, rows * cell)
-        caption(ctx, `Generation ${generation.toLocaleString()}`, h, palette)
+        caption(ctx, format(labels.generation, { n: generation.toLocaleString(lang) }), h, palette)
       },
     }
   },
