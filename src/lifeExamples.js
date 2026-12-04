@@ -1,6 +1,6 @@
 // "Life examples": real occurrences of each piece's pattern, keyed by piece id.
-// Only examples rated Genuine in the research doc, and only images whose licence was
-// checked on Wikimedia Commons (4 Dec 2026). `file` is the Commons file name.
+// Examples rated Genuine in the research doc, plus the Parthenon and Great Pyramid at Shae's
+// request (captioned as disputed). Every image's licence was checked on Wikimedia Commons (4 Dec 2026). `file` is the Commons file name.
 
 const BY_SA = (v) => ({ licence: `CC BY-SA ${v}`, licenceUrl: `https://creativecommons.org/licenses/by-sa/${v}/` })
 const BY = (v) => ({ licence: `CC BY ${v}`, licenceUrl: `https://creativecommons.org/licenses/by/${v}/` })
@@ -24,6 +24,22 @@ export const LIFE_EXAMPLES = {
       alt: 'A woodcut of a hollow geometric solid drawn as an open framework',
       author: 'Leonardo da Vinci',
       ...PD,
+    },
+    {
+      file: 'Parthenon.jpg',
+      title: 'Parthenon',
+      where: 'Athens, Greece, 447–432 BC, by the architects Iktinos and Kallikrates. Golden-ratio claims are disputed: no ancient source mentions it, and the fit depends on where you measure.',
+      alt: 'The marble columns and pediment of the Parthenon on the Acropolis',
+      author: 'Tim Bekaert',
+      ...PD,
+    },
+    {
+      file: 'Great Pyramid of Giza - Pyramid of Khufu.jpg',
+      title: 'Great Pyramid of Giza',
+      where: 'Giza, Egypt, built for the pharaoh Khufu around 2560 BC. Its slope to half-base ratio is close to φ, but most scholars think that follows from Egyptian slope units, not design.',
+      alt: 'The Great Pyramid of Giza under a clear sky',
+      author: 'Douwe C. van der Zee',
+      ...BY_SA('4.0'),
     },
   ],
   sunflower: [
@@ -63,6 +79,22 @@ export const LIFE_EXAMPLES = {
       ...PD,
     },
     {
+      file: 'Lightning NOAA.jpg',
+      title: 'Lightning',
+      where: 'A night thunderstorm photographed for NOAA, the US weather agency. Each stroke forks as it searches for the easiest path to the ground.',
+      alt: 'Several forked lightning bolts branching across a night sky',
+      author: 'C. Clark, NOAA',
+      ...PD,
+    },
+    {
+      file: 'Lichtenberg figure within a acrylic block.jpg',
+      title: 'Lichtenberg figure',
+      where: 'Electrons fired into an acrylic block by a particle accelerator, then released: the discharge burns a branching tree inside it.',
+      alt: 'A glowing branching tree pattern trapped inside a clear acrylic block',
+      author: 'Jan1959',
+      ...BY_SA('4.0'),
+    },
+    {
       file: 'Sagrada Família. Interior nau.jpg',
       title: 'Sagrada Família',
       where: 'Barcelona, Spain. Antoni Gaudí designed the columns to branch like trees holding up a forest canopy.',
@@ -78,6 +110,14 @@ export const LIFE_EXAMPLES = {
       where: 'Anagni, Italy, 13th century. Cosmati craftsmen cut marble triangles inside triangles, three or four levels deep.',
       alt: 'A medieval inlaid marble floor with geometric triangle and circle patterns',
       author: 'Carlo Ribaudo',
+      ...BY_SA('4.0'),
+    },
+    {
+      file: 'Sierpinski Pascal triangle.svg',
+      title: "Pascal's triangle, odd numbers shaded",
+      where: 'Known in China as Yang Hui’s triangle (1261) and in Europe after Blaise Pascal (1654). Shade the odd numbers in 32 rows and the Sierpinski triangle appears.',
+      alt: "Pascal's triangle with odd entries shaded, forming nested triangles",
+      author: 'Cmglee',
       ...BY_SA('4.0'),
     },
   ],
@@ -159,6 +199,15 @@ export const LIFE_EXAMPLES = {
       alt: 'An animation of a Game of Life pattern firing small gliders diagonally',
       author: 'Lucas Vieira',
       ...BY_SA('3.0'),
+    },
+    {
+      file: 'OTCA metapixel.gif',
+      title: 'Life is Turing complete',
+      where: 'The OTCA metapixel, built by Brice Due in 2006: a block of Life cells that acts as one cell of a bigger Life, so Life can run Life, or any computer program.',
+      alt: 'Zoomed-out view of a large Game of Life machine made of many smaller patterns',
+      author: 'Bryan Lincoln',
+      licence: 'MIT licence',
+      licenceUrl: 'https://opensource.org/licenses/MIT',
     },
   ],
 }
