@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { renderThumb } from './Stage.jsx'
+import { useI18n } from '../i18n/index.jsx'
 
 /** Horizontal strip of cards with live-rendered stills. */
 export default function Catalogue({ pieces, current, onPick, themeKey }) {
+  const { t, lang } = useI18n()
   const [thumbs, setThumbs] = useState({})
   const stripRef = useRef(null)
 
@@ -13,12 +15,12 @@ export default function Catalogue({ pieces, current, onPick, themeKey }) {
     const next = () => {
       if (cancelled || i >= pieces.length) return
       const p = pieces[i++]
-      try { const url = renderThumb(p); setThumbs((t) => ({ ...t, [p.id]: url })) } catch (e) { console.error(e) }
+      try { const url = renderThumb(p, undefined, undefined, lang); setThumbs((t) => ({ ...t, [p.id]: url })) } catch (e) { console.error(e) }
       setTimeout(next, 30)
     }
     const timer = setTimeout(next, 150)
     return () => { cancelled = true; clearTimeout(timer) }
-  }, [pieces, themeKey])
+  }, [pieces, themeKey, lang])
 
   useEffect(() => {
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
@@ -30,7 +32,7 @@ export default function Catalogue({ pieces, current, onPick, themeKey }) {
   }
 
   return (
-    <nav className="catalogue" aria-label="Catalogue">
+    <nav className="catalogue" aria-label={t('catalogue')}>
       <div className="strip" ref={stripRef}>
         {pieces.map((p) => (
           <button type="button" key={p.id} className="card" aria-current={p.id === current} onClick={() => onPick(p.id)}>
@@ -43,8 +45,8 @@ export default function Catalogue({ pieces, current, onPick, themeKey }) {
         ))}
       </div>
       <div className="strip-nav">
-        <button type="button" onClick={() => step(-1)} aria-label="Previous piece">←</button>
-        <button type="button" onClick={() => step(1)} aria-label="Next piece">→</button>
+        <button type="button" onClick={() => step(-1)} aria-label={t('previousPiece')}>←</button>
+        <button type="button" onClick={() => step(1)} aria-label={t('nextPiece')}>→</button>
       </div>
     </nav>
   )

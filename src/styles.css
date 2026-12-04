@@ -29,7 +29,13 @@ button, input, select { font: inherit; color: inherit; }
 
 .app { max-width: 1400px; margin: 0 auto; padding-inline: max(4vw, 16px, env(safe-area-inset-left, 0px)) max(4vw, 16px, env(safe-area-inset-right, 0px)); padding-bottom: 24px; }
 
-.top { padding-block: 22px 14px; }
+.top { padding-block: 22px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; }
+
+/* language switch: a pill of buttons, one per locale in src/i18n */
+.lang { flex: 0 0 auto; display: flex; padding: 3px; border-radius: 22px; border: 1px solid var(--rule); background: var(--bg); }
+.lang button { min-width: 44px; height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 .brand h1 { font: 700 clamp(30px, 4.4vw, 44px)/1.05 Syne, Inter, sans-serif; letter-spacing: -0.02em; margin: 0; color: var(--stage); }
 :root[data-theme='dark'] .brand h1 { color: var(--ink); }

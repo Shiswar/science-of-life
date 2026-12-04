@@ -35,6 +35,18 @@ export default {
 }
 ```
 
+## Languages
+
+The switch at the top right lists every language in `src/i18n/index.jsx`. English is the source: piece text lives in `src/pieces/*.js` and Life examples in `src/lifeExamples.js`. Each other language is one file that overrides that text.
+
+To add a language, for example French:
+
+1. Copy `src/i18n/it.js` to `src/i18n/fr.js`, set `code: 'fr'`, `name: 'Français'`, `short: 'FR'`, and translate the strings.
+2. Add it to `LOCALES` in `src/i18n/index.jsx`.
+3. Run `npm run i18n:check` to list anything still untranslated. Missing text falls back to English, so a partial translation still works.
+
+Words drawn on the canvas (like "Generation 12") come from a piece's `labels`, translated under `pieces[id].labels`.
+
 ## Hosting on GitHub Pages
 
 Push to a repo's `main` branch, then in **Settings → Pages** set Source to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push. Each piece has its own link, e.g. `…/#penrose`.
