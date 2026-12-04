@@ -3,6 +3,8 @@ import { PIECES } from './pieces/index.js'
 import Stage from './components/Stage.jsx'
 import Controls from './components/Controls.jsx'
 import Catalogue from './components/Catalogue.jsx'
+import LifeExamples from './components/LifeExamples.jsx'
+import { LIFE_EXAMPLES } from './lifeExamples.js'
 import { onThemeChange } from './lib/palette.js'
 
 const defaults = (piece) => Object.fromEntries(piece.params.map((p) => [p.key, p.default]))
@@ -66,7 +68,8 @@ export default function App() {
       <header className="top">
         <div className="brand">
           <h1>Science of Life</h1>
-          <p>Moving studies in proportion, recursion and emergence. Pick a piece, then play with it.</p>
+          <h1 className="ml-2" style={{"margin-left": "100px"}}>Ciao Shey</h1>
+          {/* <p>Moving studies in proportion, recursion and emergence. Pick a piece, then play with it.</p>*/}
         </div>
       </header>
 
@@ -96,6 +99,8 @@ export default function App() {
           <Controls piece={piece} values={params} onChange={setParam} onAction={(id) => actionRef.current?.(id)} />
           <button type="button" className="link" onClick={resetParams}>Reset to defaults</button>
         </aside>
+
+        <LifeExamples key={piece.id} examples={LIFE_EXAMPLES[piece.id]} />
       </main>
 
       <footer className="foot">
