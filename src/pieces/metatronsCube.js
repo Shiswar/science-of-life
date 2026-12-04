@@ -30,7 +30,7 @@ LINES.sort((p, q) => p[2] - q[2])
 
 export default {
   id: 'metatrons-cube',
-  title: "Metatron's Cube",
+  title: "Metatron's Cube - Sorry this one looks a bit like a jew star",
   group: 'Sacred geometry',
   blurb:
     "Thirteen equal circles (the Fruit of Life), then a straight line from every centre to every other: 78 lines. Hidden in the web are flat shadows of 3D solids, which is why it was linked to Plato's building blocks of the world.",

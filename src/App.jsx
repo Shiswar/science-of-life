@@ -68,7 +68,8 @@ export default function App() {
       <header className="top">
         <div className="brand">
           <h1>Science of Life</h1>
-          <p>Moving studies in proportion, recursion and emergence. Pick a piece, then play with it.</p>
+          <h1 className="ml-2" style={{"margin-left": "100px"}}>Ciao Shey</h1>
+          {/* <p>Moving studies in proportion, recursion and emergence. Pick a piece, then play with it.</p>*/}
         </div>
       </header>
 
